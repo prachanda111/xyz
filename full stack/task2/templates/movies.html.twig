@@ -1,0 +1,44 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Movie Database{% endblock %}
+
+{% block hero %}
+    <h1>Movie List</h1>
+    <p>{{ movies|length }} movie{{ movies|length == 1 ? '' : 's' }} in the collection</p>
+{% endblock %}
+
+{% block content %}
+<div class="table-card">
+    {% if movies is empty %}
+        <p class="empty">No movies yet. <a href="add.php">Add the first one</a>.</p>
+    {% else %}
+    <table>
+        <thead>
+            <tr>
+                <th>Movie Name</th>
+                <th>Genre</th>
+                <th>Price</th>
+                <th>Date of Release</th>
+                {% if logged_in %}<th>Actions</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for movie in movies %}
+            <tr>
+                <td class="title">{{ movie.movie_name }}</td>
+                <td><span class="badge {{ movie.genre_class }}">{{ movie.genre }}</span></td>
+                <td class="price">£{{ movie.price|number_format(2) }}</td>
+                <td class="date">{{ movie.date_release|date("d M Y") }}</td>
+                {% if logged_in %}
+                <td class="actions">
+                    <a class="edit-link" href="edit.php?id={{ movie.movie_id }}">✎ Edit</a>
+                    <a class="delete-link" href="delete.php?id={{ movie.movie_id }}">🗑 Delete</a>
+                </td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+{% endblock %}

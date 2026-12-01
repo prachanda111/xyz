@@ -1,0 +1,99 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Search Movies{% endblock %}
+
+{% block hero %}
+    <h1>Search Movies</h1>
+    <p>Fill in any boxes – they all work together (e.g. sci-fi + 2014)</p>
+{% endblock %}
+
+{% block content %}
+<form class="search" method="get" action="search.php" autocomplete="off">
+    <div class="field">
+        <label for="q">Movie name</label>
+        <input type="search" id="q" name="q" maxlength="100" placeholder="Start typing…" value="{{ q }}">
+        <ul id="suggestions" class="suggestions" hidden></ul>
+    </div>
+
+    <div class="field">
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre">
+            <option value="">Any genre</option>
+            {% for g in genres %}
+                <option value="{{ g }}" {{ g == genre ? 'selected' }}>{{ g }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="field small">
+        <label for="year">Year</label>
+        <input type="number" id="year" name="year" min="1888" max="2100" placeholder="2014" value="{{ year }}">
+    </div>
+
+    <div class="field small">
+        <label for="min_price">Min £</label>
+        <input type="number" id="min_price" name="min_price" min="0" step="0.01" value="{{ min_price }}">
+    </div>
+
+    <div class="field small">
+        <label for="max_price">Max £</label>
+        <input type="number" id="max_price" name="max_price" min="0" step="0.01" value="{{ max_price }}">
+    </div>
+
+    <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+            {% for value, label in sort_options %}
+                <option value="{{ value }}" {{ value == sort ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="field btns">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if searching %}<a class="btn btn-ghost" href="search.php">Clear</a>{% endif %}
+    </div>
+</form>
+
+<p class="count">
+    {{ movies|length }} movie{{ movies|length == 1 ? '' : 's' }}{{ searching ? ' match your search' : ' in the collection' }}
+</p>
+
+<div class="table-card">
+{% if movies is empty %}
+    <p class="empty">No movies found. Try removing a filter.</p>
+{% else %}
+    <table>
+        <thead>
+            <tr>
+                <th>Movie Name</th>
+                <th>Genre</th>
+                <th>Price</th>
+                <th>Date of Release</th>
+                {% if logged_in %}<th>Actions</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for movie in movies %}
+            <tr>
+                <td class="title">{{ movie.movie_name }}</td>
+                <td><span class="badge {{ movie.genre_class }}">{{ movie.genre }}</span></td>
+                <td class="price">£{{ movie.price|number_format(2) }}</td>
+                <td class="date">{{ movie.date_release|date("d M Y") }}</td>
+                {% if logged_in %}
+                <td class="actions">
+                    <a class="edit-link" href="edit.php?id={{ movie.movie_id }}">✎ Edit</a>
+                    <a class="delete-link" href="delete.php?id={{ movie.movie_id }}">🗑 Delete</a>
+                </td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="js/search.js"></script>
+{% endblock %}

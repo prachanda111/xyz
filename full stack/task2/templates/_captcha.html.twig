@@ -1,0 +1,9 @@
+{# CAPTCHA image + "New code" button + text box. Included by login and register. #}
+<label for="captcha">Type the characters you see</label>
+<div class="captcha">
+    <img src="captcha.php" id="captcha-img" alt="CAPTCHA code" width="160" height="50">
+    <button type="button" class="link-btn" id="captcha-refresh">↻ New code</button>
+</div>
+<input type="text" id="captcha" name="captcha" maxlength="5" required autocomplete="off">
+
+<script src="js/captcha.js"></script>

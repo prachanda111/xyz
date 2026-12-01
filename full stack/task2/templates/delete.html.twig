@@ -1,0 +1,26 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Delete Movie{% endblock %}
+
+{% block hero %}
+    <h1>Delete Movie</h1>
+{% endblock %}
+
+{% block content %}
+<div class="card card-danger">
+    <div class="icon">🗑️</div>
+    <p>Are you sure you want to delete<br>
+       <strong>{{ movie.movie_name }}</strong>
+       ({{ movie.genre }}, {{ movie.date_release|date("Y") }})?</p>
+    <p class="warning">This cannot be undone.</p>
+
+    <form method="post" action="delete.php">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ id }}">
+        <div class="buttons">
+            <button type="submit" class="btn btn-danger">Yes, delete it</button>
+            <a class="btn btn-ghost" href="5cs045-task1-2582013.php">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

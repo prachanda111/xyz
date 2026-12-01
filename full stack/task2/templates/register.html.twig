@@ -1,0 +1,41 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Register{% endblock %}
+
+{% block hero %}
+    <h1>Create an Account</h1>
+    <p>Register to add, edit and delete movies</p>
+{% endblock %}
+
+{% block content %}
+<div class="card card-narrow">
+    {% if errors is not empty %}
+        <ul class="alert alert-error">
+            {% for err in errors %}
+                <li>{{ err }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" action="register.php">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" maxlength="30" required autocomplete="username"
+               value="{{ form_username }}">
+        <span class="hint">3-30 letters, numbers or underscores</span>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password">
+        <span class="hint">At least 8 characters</span>
+
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" name="confirm" minlength="8" maxlength="72" required autocomplete="new-password">
+
+        {% include "_captcha.html.twig" %}
+
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+    <p class="switch">Already registered? <a href="login.php">Log in</a></p>
+</div>
+{% endblock %}

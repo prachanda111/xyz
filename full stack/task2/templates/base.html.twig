@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Movie Database{% endblock %}</title>
+    <link rel="stylesheet" href="css/style.css">
+    {# Pages can add extra <link> or <meta> tags here #}
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<header>
+    <a class="logo" href="5cs045-task1-2582013.php">🎬 Movie<span>DB</span></a>
+    <nav>
+        <a href="5cs045-task1-2582013.php">All movies</a>
+        <a href="search.php" class="{{ current_page == 'search.php' ? 'current' }}">🔍 Search</a>
+        {% if logged_in %}
+            <a class="btn-add" href="add.php">+ Add movie</a>
+            <span class="user">Hi, <strong>{{ username }}</strong></span>
+            <form method="post" action="logout.php" class="inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="nav-btn">Log out</button>
+            </form>
+        {% else %}
+            <a href="login.php" class="{{ current_page == 'login.php' ? 'current' }}">Log in</a>
+            <a class="btn-add" href="register.php">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    {% block hero %}{% endblock %}
+</section>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>5CS045 Full Stack Development &middot; Student 2582013</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

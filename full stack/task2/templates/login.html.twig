@@ -1,0 +1,35 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Log in{% endblock %}
+
+{% block hero %}
+    <h1>Log in</h1>
+    <p>Log in to add, edit and delete movies</p>
+{% endblock %}
+
+{% block content %}
+<div class="card card-narrow">
+    {% if just_registered %}
+        <p class="alert alert-success">Account created – you can log in now.</p>
+    {% endif %}
+    {% if error %}
+        <p class="alert alert-error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="login.php">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" maxlength="30" required autocomplete="username"
+               value="{{ form_username }}">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+
+        {% include "_captcha.html.twig" %}
+
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+    <p class="switch">No account yet? <a href="register.php">Register here</a></p>
+</div>
+{% endblock %}
